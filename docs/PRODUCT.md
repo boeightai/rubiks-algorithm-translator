@@ -111,9 +111,9 @@ Smaller UI issues:
 - Progress dots are unlabeled.
 - Next button stays active on the last card.
 
-## Ranked Backlog (updated 2026-11-25)
+## Ranked Backlog (updated 2026-12-02)
 
-1. Tutorial polish (in progress, branch algo/tutorial-polish): fix Step 8 card descriptions (they cycle edges, not corners), notation key open by default, labeled progress dots, Next disabled on last card, stable card layout.
+1. Done 2026-11-25 (PR #2, f1f4298): tutorial polish (Step 8 descriptions, notation key open, labeled dots, Prev/Next disabled at ends, stable layout).
 2. Bo decision: confirm the daisy edge flipper (live: F U' R). Blocks finalizing Step 1.
 3. Restructure the tutorial into one screen per solve step (Steps 1-8), each with pattern to spot, standard notation, visual notation, and tips. Check whether Bo's tutorial-wizard branch is the starting point (ask Bo what redesign and tutorial-wizard are before using or removing them).
 4. Fill missing steps: white cross (Step 2) and the Sune back half of Step 7.
@@ -121,6 +121,8 @@ Smaller UI issues:
 6. Pattern images for every tutorial step (6 of 10 cards missing).
 7. Plain-language names that match between Tutorial and Explorer.
 8. Security headers (CSP, X-Content-Type-Options, Referrer-Policy, frame-ancestors). Live site sends only HSTS as of 2026-11-25. Needs Bo's yes since it changes deploy config (vercel.json).
-9. Dependency audit and patch pass.
+9. Done 2026-12-02 (PR #3, f5163ef): dependency patch pass, lockfile only, npm audit 11 to 0. Majors (vite 8, eslint 10, plugin-react 6) left for later.
 10. Shop: non-transacting sticker UI only.
 11. Printable 3x5 cards (build last).
+12. Bo decision: fix the Explorer description for Headlights (2look-oll-4), which says "two diagonal corners"; the sticker drawing shows adjacent corners.
+13. Replace the Headlights sticker (public/images/moves/2look-oll-4-tutorial.png): it prints the last move as R, but the algorithm ends in R'. A corrected 634x1000 version was made for Bo on 2026-12-01 (not committed).
