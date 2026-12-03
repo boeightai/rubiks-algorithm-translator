@@ -343,7 +343,7 @@
     "notation": "R2 D R' U2 R D' R' U2 R'",
     "category": "OLL",
     "difficulty": "intermediate",
-    "description": "Two diagonal corners need orienting",
+    "description": "Two adjacent corners need orienting",
     "nicknames": [
       "U",
       "Superman",
