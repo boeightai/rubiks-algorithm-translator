@@ -90,3 +90,4 @@ The cube viewer sits with the solve.
 8. **Step title and number** (e.g. "Lesson 1 of 10").
 9. **Navigation:** Next/Previous buttons and progress dots.
 10. **Extras already on the live site to keep:** mascot logo, title/subtitle, Full Algorithms List switch, light/dark mode toggle, About button, "Contains [Trigger]" line on relevant cards, fold-open notation key, drag-to-spin cube, loading message.
+11. **YouTube video per step:** a human walkthrough video embedded on each tutorial step page showing hands solving that step on a real cube. The 3D viewer and instructions exist, but the human touch is important, especially for kids (Bo).
