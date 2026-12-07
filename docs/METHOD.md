@@ -1,19 +1,18 @@
-# Way of the Cube: Bo's Beginner Method (Locked Tutorial Spec)
+# Bo's Beginner Method — The Eight Steps (Locked Spec)
 
-Status: locked by Bo on 2026-12-07. This is the source of truth for the tutorial's content.
-It follows the WIRED beginner method (https://youtu.be/R-R0KrXvWbc), with Bo's changes noted.
-There are 8 steps, but some steps use more than one algorithm.
+This is the final full solve. Some steps contain more than one algorithm.
 
-Orientation throughout: yellow center on top (U), white on the bottom (D).
+## STEP 1 — Daisy & Daisy Edge Flipper
+- Build four white edges around the yellow center, white stickers on top (the "daisy").
+- Algorithm: `F U' R`. It flips a wrong-facing white edge without knocking out the petals you already have.
+- Status: CONFIRMED.
 
-## Step 1: Daisy and daisy edge flipper
-- Goal: four white edges around the yellow center (the "daisy").
-- Daisy edge flipper: `F U' R`. Use it when a white edge sits in the top layer with its white sticker facing out to the side. It lifts the white sticker onto the top without knocking out the petals you already have. (Confirmed by Bo.)
-
-## Step 2: White cross (new card; not on the live site yet)
-- For each petal, turn the top until the petal's side sticker matches the center below it.
-- Turn that face twice (two face turns, e.g. `F2`) to send the white edge to the bottom.
-- Done when all four white edges are on the bottom and each one's side color matches its center. (Confirmed by Bo.)
+## STEP 2 — White Cross
+- Take each daisy petal and turn the top until its side color matches that face's center.
+- Turn that face twice to seat the white edge on the bottom, with its side color matching the center.
+- Done = at minimum, four white edges on the bottom, each matching its center.
+- This is the reverse of the daisy.
+- This card does not exist on the live site yet; it is new content.
 
 ## Step 3: First-layer corners
 - Right Trigger: `R U R' U'`
