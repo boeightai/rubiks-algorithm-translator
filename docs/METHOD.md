@@ -140,3 +140,19 @@ The cube viewer sits with the solve.
 9. **Navigation:** Next/Previous plus progress dots.
 10. **Extras kept from the live site:** mascot logo, title/subtitle, Full Algorithms List switch, light/dark toggle, About button, "Contains [Trigger]" line, fold-open notation key, drag-to-spin, loading message.
 11. **YouTube video per step:** human walkthrough with hands on a real cube, because the 3D viewer and instructions exist but the human touch helps, especially kids.
+
+### Layout Principle (discussion)
+- Left-to-right reading flow: starting patterns on the LEFT, the solve (paired notation + cube viewer) in the MIDDLE, done-state on the RIGHT.
+- Arrows must be visually prominent, not a footnote.
+- Proportion fine-tuning is future work.
+
+### Site-Level Decisions (discussion)
+- The tutorial is the primary landing page.
+- The algorithm list is hidden, not deleted (future directory version).
+- MVP goal: a public-ready site teaching the full solve with the visual notation.
+
+### Backlog — V3/V4
+- Chameleon and Headlights stuck cases.
+- Sune sing-song audio mnemonic media.
+- Pattern images for Steps 5-6, supplied by Bo.
+- Full algorithm directory with visual notation.
