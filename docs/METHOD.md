@@ -103,3 +103,27 @@ The cube viewer sits with the solve.
 9. **Navigation:** Next/Previous buttons and progress dots.
 10. **Extras already on the live site to keep:** mascot logo, title/subtitle, Full Algorithms List switch, light/dark mode toggle, About button, "Contains [Trigger]" line on relevant cards, fold-open notation key, drag-to-spin cube, loading message.
 11. **YouTube video per step:** a human walkthrough video embedded on each tutorial step page showing hands solving that step on a real cube. The 3D viewer and instructions exist, but the human touch is important, especially for kids (Bo).
+
+## V2 UI/UX Discussion Record (2026-12-07)
+
+### Daisy Card Audit (live site)
+**Has:**
+- 2 starting pattern images: a photo with the problem edge circled in red, and a flat top-down diagram.
+- 3 arrow images (`F`, `U'`, `R`) with letters and move numbers.
+- Title "Daisy Edge Flipper" with "Lesson 1 of 10".
+- Next/Previous buttons and 10 progress dots.
+- Highlighted active move, synced with the cube.
+- Play/pause/replay and move counter (plays once, no loop).
+- "Pattern to Look For" label.
+- Fold-open notation key.
+- Drag-to-spin cube.
+
+**Missing:**
+- Done-state image.
+- Real written instruction (only the "Watch the cube" caption shows; the saved description never renders).
+- Tips.
+- Holding guide.
+
+**Decisions:**
+- Play-pause is the base; loop is an optional toggle later.
+- Bo's main gap right now: the final/done image.
