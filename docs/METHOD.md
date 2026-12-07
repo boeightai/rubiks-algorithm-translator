@@ -78,3 +78,15 @@ People read left to right. Each tutorial step screen flows:
 - **RIGHT — completed/done-state image(s):** what the cube must look like to finish the step. May be one or multiple.
 
 The cube viewer sits with the solve.
+
+### Screen Element Checklist (every tutorial step page)
+1. **Starting pattern image(s):** the pattern the solver recognizes to run this step; one or more images; labeled "Pattern to Look For".
+2. **Ending/done-state image(s):** what the cube looks like when the step is complete; one or more images.
+3. **Visual notation + traditional notation, paired and aligned:** arrow images with their letters and move numbers in one row; both systems shown together so learners can use either and the visual system helps memorize the traditional one; trigger moves color-grouped in the row; active move highlighted in sync with the cube.
+4. **3D cube viewer:** accurate to the step, shows the primary case, play/pause/replay and move counter as on the live site; looping is optional (toggle later), play-pause is the base.
+5. **Written instruction text:** real step instructions rendered on screen (today only "Watch the cube, then follow the move cards below" shows and the saved description never renders).
+6. **Tips section.**
+7. **Holding guide:** how to orient the cube for this step.
+8. **Step title and number** (e.g. "Lesson 1 of 10").
+9. **Navigation:** Next/Previous buttons and progress dots.
+10. **Extras already on the live site to keep:** mascot logo, title/subtitle, Full Algorithms List switch, light/dark mode toggle, About button, "Contains [Trigger]" line on relevant cards, fold-open notation key, drag-to-spin cube, loading message.
