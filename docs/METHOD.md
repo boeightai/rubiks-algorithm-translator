@@ -61,3 +61,20 @@ This is the final full solve. Some steps contain more than one algorithm.
 ## Notes
 - This file is content only. No code or deploy changes come with it.
 - The full algorithm list (Explorer) will be re-added later; the tutorial is the primary product (Bo, 2026-12-05).
+
+## V2 Tutorial UI/UX — Locked Rough Shape (2026-12-07)
+
+### North Star
+The product is not the algorithms — it is Bo and Hailey's visual notation system: gray 3x3 cube images with black arrows overlaid, giving a visual way to read algorithms without traditional notation.
+
+Many learners (like Bo) cannot intuit clockwise/counterclockwise letter flipping; arrows sidestep that. Arrows must always be visually prominent and easy to read.
+
+There are 33 arrow images (one per move: R L U D F plus wide moves Rw Lw Uw Dw Fw and slice M, each with prime and 2 variants) in `public/images/moves`, mapped by `moves.json`. No B-face images because no algorithm uses B.
+
+### Layout Principle
+People read left to right. Each tutorial step screen flows:
+- **LEFT — starting pattern image(s):** what to look for to recognize this step. May be one or multiple images.
+- **MIDDLE — the solve:** visual notation arrow images paired with traditional notation letters, aligned together. Pairing may aid memorization via emerging patterns (fine-tune later).
+- **RIGHT — completed/done-state image(s):** what the cube must look like to finish the step. May be one or multiple.
+
+The cube viewer sits with the solve.
