@@ -21,12 +21,10 @@ This is the final full solve. Some steps contain more than one algorithm.
 - Show both corner cases: white sticker facing right (use the Right Trigger) and white sticker facing left (use the Left Trigger). Repeat the trigger until the corner drops in with white on the bottom. (Confirmed by Bo.)
 
 ## Step 4: Second-layer edges
-- Find a top-layer edge with no yellow sticker. Turn the top until its front color matches the front center.
-- Prefix with `U` (edge goes right) or `U'` (edge goes left), then do that side's trigger. This pops a first-layer corner out.
-- Then do the opposite trigger to restore the popped corner and finish the insert.
-  - Insert right (checked in simulation, first layer stays solved): `U R U R' U' F' U' F U`
-  - Insert left (checked in simulation, first layer stays solved): `U' L' U' L U F U F' U'`
-  - The `F' U' F U` / `F U F' U'` halves are the opposite trigger done on the front face (turn the cube so that face is on your left or right to see it as a trigger).
+1. Find a top-layer edge with no yellow sticker. Turn the top until its front color matches the front center. Read whether its top color is on the right or the left.
+2. Do one U turn as a prefix: `U` if the top color is on the right, `U'` if it is on the left.
+3. Then do the matching trigger: Right Trigger `R U R' U'` or Left Trigger `L' U' L U`.
+4. The trigger pops out the bottom corner, so turn the cube and run the opposite trigger to restore the first layer. That completes one corner and its first two layers.
 - Rescue: if a middle-layer edge is wrong but every top edge has yellow, do the Right or Left Trigger on that slot to free the stuck edge, then insert it normally. (Confirmed by Bo.)
 
 ## Step 5: Yellow cross, `F U R U' R' F'`
