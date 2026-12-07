@@ -41,19 +41,23 @@ This is the final full solve. Some steps contain more than one algorithm.
 - NOT called Kite.
 
 ## STEP 6 — Sune, `R U R' U R U2 R'`
-- Repeat as needed.
+- Zero or two yellow corners on top: hold the cube with a yellow sticker in the upper-right of the face, in your left hand.
+- Exactly one yellow corner: the top looks like a fish. Turn the top until the fish points down-left.
+- Same Sune either way. Repeat until the top is all yellow.
 - Sing-song audio mnemonic: parked for later.
 
 ## STEP 7 — `L' U R U' L U R'` then Sune
 - `L' U R U' L U R'` immediately followed by Sune `R U R' U R U2 R'`.
 - Keeps the top yellow and swaps the corners.
 - Matching-corners face on the left.
+- If no corners match, do LURULUR once, then again.
 - NOT called T-Perm Setup.
 
 ## STEP 8 — Final Ending
 - Clockwise: `F2 U R' L F2 L' R U F2`
 - Counterclockwise: `F2 U' R' L F2 L' R U' F2`
 - Solved face toward the back.
+- Use whichever direction (clockwise or counterclockwise) moves the other three edges the way they need to go.
 - All four edges wrong: run counterclockwise once, turn the newly solved side to the back, run again.
 
 ## Parked
@@ -64,6 +68,11 @@ This is the final full solve. Some steps contain more than one algorithm.
 ## Notes
 - This file is content only. No code or deploy changes come with it.
 - The full algorithm list (Explorer) will be re-added later; the tutorial is the primary product (Bo, 2026-12-05).
+
+## V2 Site-Level Decisions (Locked 2026-12-07)
+- The tutorial is the primary landing page of wayofthecube.com.
+- The full algorithm list is hidden/not displayed but NOT deleted (kept in code for a future version).
+- MVP goal: a public-ready site that teaches anyone to solve the Rubik's Cube using Bo's method with the visual notation system.
 
 ## V2 Tutorial UI/UX — Locked Rough Shape (2026-12-07)
 
