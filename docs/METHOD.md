@@ -24,7 +24,7 @@ This is the final full solve. Some steps contain more than one algorithm.
 1. Find a top-layer edge with no yellow sticker. Turn the top until its front color matches the front center. Read whether its top color is on the right or the left.
 2. Do one U turn as a prefix: `U` if the top color is on the right, `U'` if it is on the left.
 3. Then do the matching trigger: Right Trigger `R U R' U'` or Left Trigger `L' U' L U`.
-4. The trigger pops out the bottom corner, so turn the cube and run the opposite trigger to restore the first layer. That completes one corner and its first two layers.
+4. The trigger pops out the bottom corner. Rotate the cube to bring that face around (the cube rotation is part of the sequence), then run the opposite trigger to restore the first layer. That completes one corner and its first two layers.
 - Rescue: if a middle-layer edge is wrong but every top edge has yellow, do the Right or Left Trigger on that slot to free the stuck edge, then insert it normally. (Confirmed by Bo.)
 
 ## Step 5: Yellow cross, `F U R U' R' F'`
