@@ -57,3 +57,15 @@ Source of truth: [`docs/METHOD.md`](docs/METHOD.md).
 - 33 arrow images in `public/images/moves` (R L U D F, wide moves, slice M, each with prime and 2 variants). `moves.json` maps the moves. No B-face images needed.
 - Two sticker images (Headlights, Chameleon) are algorithm-list entries.
 - Pattern images exist for the Daisy Flipper, `F U R U' R' F'`, Sune, and LURULUR. Missing for the triggers, the second-layer cards, Step 8, and the white cross.
+
+## Run Locally
+```bash
+git clone https://github.com/boeightai/rubiks-algorithm-translator.git
+cd rubiks-algorithm-translator
+npm install        # install dependencies
+npm run dev        # start the dev server
+npm run build      # production build
+npm run preview    # preview the production build
+npm run lint       # lint
+```
+Before each production deploy, run `npm run update-version` (updates the service worker version so users get the latest build without a hard refresh).
