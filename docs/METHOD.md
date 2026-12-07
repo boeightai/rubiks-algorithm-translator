@@ -14,18 +14,21 @@ This is the final full solve. Some steps contain more than one algorithm.
 - This is the reverse of the daisy.
 - This card does not exist on the live site yet; it is new content.
 
-## Step 3: First-layer corners
+## STEP 3 — First Layer Corners
 - Right Trigger: `R U R' U'`
 - Left Trigger: `L' U' L U`
-- Bo uses the 4-move triggers, not WIRED's 3-move `R U R'` / `L' U' L`.
-- Show both corner cases: white sticker facing right (use the Right Trigger) and white sticker facing left (use the Left Trigger). Repeat the trigger until the corner drops in with white on the bottom. (Confirmed by Bo.)
+- Bo's 4-move triggers, not WIRED's 3-move.
+- Repeat the trigger until the corner drops in.
+- Show both corner pattern cases: the right-trigger case and the left-trigger case.
+- Holding guide: none yet.
 
-## Step 4: Second-layer edges
-1. Find a top-layer edge with no yellow sticker. Turn the top until its front color matches the front center. Read whether its top color is on the right or the left.
-2. Do one U turn as a prefix: `U` if the top color is on the right, `U'` if it is on the left.
-3. Then do the matching trigger: Right Trigger `R U R' U'` or Left Trigger `L' U' L U`.
-4. The trigger pops out the bottom corner. Rotate the cube to bring that face around (the cube rotation is part of the sequence), then run the opposite trigger to restore the first layer. That completes one corner and its first two layers.
-- Rescue: if a middle-layer edge is wrong but every top edge has yellow, do the Right or Left Trigger on that slot to free the stuck edge, then insert it normally. (Confirmed by Bo.)
+## STEP 4 — Second Layer Edges
+1. Find a top-layer edge with no yellow. Align its front color to the front center. Read whether its top color is on the right or the left.
+2. Prefix `U` if right, `U'` if left.
+3. Then do the matching trigger.
+4. The trigger pops the bottom corner. Rotate the cube, then the opposite trigger restores the first layer, completing one corner and its first two layers.
+- The cube rotation is part of the sequence.
+- Rescue: the Right or Left Trigger frees a stuck edge when the top has only yellow edges.
 
 ## Step 5: Yellow cross, `F U R U' R' F'`
 - No "Kite" name (the old label was wrong).
