@@ -127,3 +127,16 @@ The cube viewer sits with the solve.
 **Decisions:**
 - Play-pause is the base; loop is an optional toggle later.
 - Bo's main gap right now: the final/done image.
+
+### Screen Element Checklist Rationale
+1. **Starting pattern image(s):** labeled "Pattern to Look For"; one or more images showing what the solver recognizes to run the step.
+2. **Ending/done-state image(s):** one or more, showing the cube when the step is complete.
+3. **Visual notation + traditional notation:** arrow images paired with traditional letters and move numbers in one aligned row. Both systems together so learners can use either; the visual aids memorizing the traditional. Trigger moves color-grouped; active move highlighted in sync with the cube.
+4. **3D cube viewer:** shows the primary case, with play/pause/replay and move counter; looping optional.
+5. **Written instruction text:** rendered on screen.
+6. **Tips section.**
+7. **Holding guide:** for cube orientation.
+8. **Step title and number.**
+9. **Navigation:** Next/Previous plus progress dots.
+10. **Extras kept from the live site:** mascot logo, title/subtitle, Full Algorithms List switch, light/dark toggle, About button, "Contains [Trigger]" line, fold-open notation key, drag-to-spin, loading message.
+11. **YouTube video per step:** human walkthrough with hands on a real cube, because the 3D viewer and instructions exist but the human touch helps, especially kids.
