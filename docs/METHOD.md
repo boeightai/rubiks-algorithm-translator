@@ -30,35 +30,35 @@ This is the final full solve. Some steps contain more than one algorithm.
 - The cube rotation is part of the sequence.
 - Rescue: the Right or Left Trigger frees a stuck edge when the top has only yellow edges.
 
-## Step 5: Yellow cross, `F U R U' R' F'`
-- No "Kite" name (the old label was wrong).
-- Entry patterns: dot (no yellow edges on top), vertical line (hold the line up and down), backwards L (turn the top so the edges sit at 12 and 9 o'clock).
-- Same algorithm for each; repeat as needed.
-- Done when the top shows a yellow cross (plus sign). From there you may see a fish (one yellow corner) pointing down-left, which leads into Step 6.
-- Bo will supply the pattern images later. (Confirmed by Bo.)
+## STEP 5 — Yellow Cross, `F U R U' R' F'`
+- Run it multiple times.
+- Three entry patterns:
+  - Dot: no yellow edges, just the center.
+  - Line: two yellow edges straight through the center. Hold it vertically.
+  - Backwards L: edges at 12 and 9 o'clock.
+- Completion patterns, moving to Sune: the yellow cross (plus sign), or the fish pointing down-left (reorient the top until it points down-left).
+- Pattern images for Steps 5 and 6 are still to come from Bo.
+- NOT called Kite.
 
-## Step 6: Yellow face, Sune `R U R' U R U2 R'`
-- Zero or two yellow corners on top: hold a yellow sticker in the upper-right of the face in your left hand.
-- One yellow corner (fish): point the fish down and to the left.
-- Repeat until the top is all yellow.
-- Parked: an audio mnemonic for Sune.
+## STEP 6 — Sune, `R U R' U R U2 R'`
+- Repeat as needed.
+- Sing-song audio mnemonic: parked for later.
 
-## Step 7: Position the corners, `L' U R U' L U R'` then Sune
-- Full move: `L' U R U' L U R'` followed straight away by Sune `R U R' U R U2 R'`.
-- The first half alone twists the yellow corners; the Sune second half keeps the top yellow (checked in simulation).
-- Hold the face whose corners already match on your left. If none match, do it once, then again.
-- No "T-Perm Setup" name (the old label was wrong). (Confirmed by Bo.)
+## STEP 7 — `L' U R U' L U R'` then Sune
+- `L' U R U' L U R'` immediately followed by Sune `R U R' U R U2 R'`.
+- Keeps the top yellow and swaps the corners.
+- Matching-corners face on the left.
+- NOT called T-Perm Setup.
 
-## Step 8: Final ending, edge cycle
+## STEP 8 — Final Ending
 - Clockwise: `F2 U R' L F2 L' R U F2`
 - Counterclockwise: `F2 U' R' L F2 L' R U' F2`
-- Hold the solved face at the back (away from you), then use whichever direction moves the other three edges into place.
-- All four edges wrong: do the counterclockwise one once, turn the newly solved face to the back, and do it again.
-- Drop the "E-Perm" labels. (Confirmed by Bo.)
+- Solved face toward the back.
+- All four edges wrong: run counterclockwise once, turn the newly solved side to the back, run again.
 
-## Parked (not in the tutorial for now)
-- Chameleon
-- Headlights
+## Parked
+- Chameleon (V3/V4)
+- Headlights (V3/V4)
 - Sune audio mnemonic
 
 ## Notes
