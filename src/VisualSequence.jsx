@@ -21,7 +21,14 @@ import { colors, typography, spacing, borderRadius, shadows } from './styles/des
 import moves from './data/moves.json'
 import { useMobileDetection } from './hooks/useMobileDetection'
 
-function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notationKeyDefaultOpen = false }) {
+function VisualSequence({
+  notation,
+  algorithmId,
+  activeMoveIndex = null,
+  notationKeyDefaultOpen = false,
+  showNotationKey = true,
+  prominent = false,
+}) {
   const { isMobile, isTablet } = useMobileDetection()
   const [isNotationKeyOpen, setIsNotationKeyOpen] = useState(notationKeyDefaultOpen)
   const isDesktop = !isMobile && !isTablet
@@ -208,7 +215,8 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
 
   // Calculate optimal sizes for mobile to fit exactly 5 moves per row
   const getMobileImageSize = useCallback(() => {
-    if (!isMobileDevice) return '64px'
+    // Tutorial "prominent" mode: larger arrow pictures on desktop so the visual notation leads
+    if (!isMobileDevice) return prominent ? '80px' : '64px'
     
     // More robust mobile sizing calculation
     // Account for different mobile screen sizes and orientations
@@ -234,16 +242,16 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
     }
     
     return baseSize + 'px'
-  }, [isMobileDevice])
+  }, [isMobileDevice, prominent])
 
   // Mobile-specific image size for trigger boxes (slightly smaller than regular moves)
   const getTriggerImageSize = useCallback(() => {
-    if (!isMobileDevice) return '60px'
+    if (!isMobileDevice) return prominent ? '76px' : '60px'
     
     // Trigger moves should be slightly smaller than regular moves
     const regularSize = parseInt(getMobileImageSize())
     return Math.max(36, regularSize - 4) + 'px'
-  }, [isMobileDevice, getMobileImageSize])
+  }, [isMobileDevice, getMobileImageSize, prominent])
 
   // Mobile-specific gap for trigger boxes
   const getTriggerGap = useCallback(() => {
@@ -310,14 +318,16 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
   }, [isMobileDevice, isKiteOLL, notation, getMobileImageSize])
 
   return (
-    <div style={{
+    <div
+      className={prominent ? 'visual-sequence-prominent' : undefined}
+      style={{
       background: colors.background.primary,
       borderRadius: borderRadius.xl,
       border: `1px solid ${colors.border.light}`,
-      padding: isDesktop ? spacing[4] : spacing[6],
+      padding: isDesktop ? spacing[4] : (prominent ? spacing[3] : spacing[6]),
       boxShadow: shadows.sm,
     }}>
-      
+
       {moveList.length === 0 ? (
         <div style={{ 
           textAlign: 'center', 
@@ -358,7 +368,7 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
         </div>
       ) : (
         <>
-        {renderNotationKey()}
+        {showNotationKey && renderNotationKey()}
         <div className="responsive-cube-grid" style={{ 
           display: 'flex', 
           flexWrap: isMobileDevice && isKiteOLL && moveList.length === 6 ? 'nowrap' : 'wrap', 

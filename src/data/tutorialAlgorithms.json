@@ -1,86 +1,273 @@
 [
   {
-    "id": "daisy-edge-flipper",
-    "name": "Daisy Edge Flipper",
-    "notation": "F U' R",
-    "nicknames": [],
-    "description": "Simple algorithm for flipping edges in daisy pattern"
-  },
-  {
-    "id": "right-trigger",
-    "name": "Right Trigger",
-    "notation": "R U R' U'",
-    "nicknames": ["Sexy Move"],
-    "description": "The fundamental right-hand algorithm used throughout cube solving"
-  },
-  {
-    "id": "left-trigger",
-    "name": "Left Trigger",
-    "notation": "L' U' L U",
-    "nicknames": ["Left Sexy Move"],
-    "description": "The left-hand counterpart to the Right Trigger"
-  },
-  {
-    "id": "ideal-case-right-edge",
-    "name": "Second Layer Right Edge",
-    "notation": "U R U R' U'",
-    "nicknames": [],
-    "description": "Ideal case for inserting right edge in F2L - contains the Right Trigger (R U R' U')",
-    "containedAlgorithms": [
+    "id": "step-1",
+    "number": 1,
+    "title": "Daisy & Daisy Edge Flipper",
+    "instructions": [
       {
-        "name": "Right Trigger",
-        "notation": "R U R' U'",
-        "description": "The fundamental right-hand algorithm contained within this sequence"
+        "type": "ul",
+        "items": [
+          "Build four white edges around the yellow center, white stickers on top (the \"daisy\").",
+          "Algorithm: `F U' R`. It flips a wrong-facing white edge without knocking out the petals you already have."
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "daisy-edge-flipper",
+        "label": null,
+        "patternId": "daisy-edge-flipper",
+        "note": null,
+        "sequences": [
+          { "label": null, "notation": "F U' R", "cubeId": "daisy-edge-flipper" }
+        ]
       }
     ]
   },
   {
-    "id": "ideal-case-left-edge",
-    "name": "Second Layer Left Edge",
-    "notation": "U' L' U' L U",
-    "nicknames": [],
-    "description": "Ideal case for inserting left edge in F2L - contains the Left Trigger (L' U' L U)",
-    "containedAlgorithms": [
+    "id": "step-2",
+    "number": 2,
+    "title": "White Cross",
+    "instructions": [
       {
-        "name": "Left Trigger",
-        "notation": "L' U' L U",
-        "description": "The fundamental left-hand algorithm contained within this sequence"
+        "type": "ul",
+        "items": [
+          "Take each daisy petal and turn the top until its side color matches that face's center.",
+          "Turn that face twice to seat the white edge on the bottom, with its side color matching the center.",
+          "Done = at minimum, four white edges on the bottom, each matching its center.",
+          "This is the reverse of the daisy."
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "white-cross",
+        "label": null,
+        "patternId": null,
+        "note": null,
+        "sequences": []
       }
     ]
   },
   {
-    "id": "kite-oll",
-    "name": "Kite OLL",
-    "notation": "F U R U' R' F'",
-    "nicknames": ["Front Face Trigger"],
-    "description": "OLL algorithm that creates a cross pattern on the top face"
+    "id": "step-3",
+    "number": 3,
+    "title": "First Layer Corners",
+    "instructions": [
+      {
+        "type": "ul",
+        "items": [
+          "Right Trigger: `R U R' U'`",
+          "Left Trigger: `L' U' L U`",
+          "Repeat the trigger until the corner drops in."
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "right-trigger",
+        "label": "Right Trigger",
+        "patternId": null,
+        "note": "Right Trigger: `R U R' U'`",
+        "sequences": [
+          { "label": null, "notation": "R U R' U'", "cubeId": "right-trigger" }
+        ]
+      },
+      {
+        "id": "left-trigger",
+        "label": "Left Trigger",
+        "patternId": null,
+        "note": "Left Trigger: `L' U' L U`",
+        "sequences": [
+          { "label": null, "notation": "L' U' L U", "cubeId": "left-trigger" }
+        ]
+      }
+    ]
   },
   {
-    "id": "sune",
-    "name": "Sune",
-    "notation": "R U R' U R U2 R'",
-    "nicknames": [],
-    "description": "A fundamental OLL algorithm that orients the top face corners"
+    "id": "step-4",
+    "number": 4,
+    "title": "Second Layer Edges",
+    "instructions": [
+      {
+        "type": "ol",
+        "items": [
+          "Find a top-layer edge with no yellow. Align its front color to the front center. Read whether its top color is on the right or the left.",
+          "Prefix `U` if right, `U'` if left.",
+          "Then do the matching trigger.",
+          "The trigger pops the bottom corner. Rotate the cube, then the opposite trigger restores the first layer, completing one corner and its first two layers."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The cube rotation is part of the sequence.",
+          "Rescue: the Right or Left Trigger frees a stuck edge when the top has only yellow edges."
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "second-layer-right",
+        "label": "Right",
+        "patternId": null,
+        "note": "Prefix `U` if right, `U'` if left.",
+        "containedAlgorithms": ["Right Trigger"],
+        "sequences": [
+          { "label": null, "notation": "U R U R' U'", "cubeId": "ideal-case-right-edge" }
+        ],
+        "afterNote": {
+          "text": "The trigger pops the bottom corner. Rotate the cube, then the opposite trigger restores the first layer, completing one corner and its first two layers.",
+          "placeholder": "Cube rotation visual coming soon"
+        }
+      },
+      {
+        "id": "second-layer-left",
+        "label": "Left",
+        "patternId": null,
+        "note": "Prefix `U` if right, `U'` if left.",
+        "containedAlgorithms": ["Left Trigger"],
+        "sequences": [
+          { "label": null, "notation": "U' L' U' L U", "cubeId": "ideal-case-left-edge" }
+        ],
+        "afterNote": {
+          "text": "The trigger pops the bottom corner. Rotate the cube, then the opposite trigger restores the first layer, completing one corner and its first two layers.",
+          "placeholder": "Cube rotation visual coming soon"
+        }
+      },
+      {
+        "id": "second-layer-rescue",
+        "label": "Rescue",
+        "patternId": null,
+        "note": "Rescue: the Right or Left Trigger frees a stuck edge when the top has only yellow edges.",
+        "sequences": [
+          { "label": "Right Trigger", "notation": "R U R' U'", "cubeId": "right-trigger" },
+          { "label": "Left Trigger", "notation": "L' U' L U", "cubeId": "left-trigger" }
+        ]
+      }
+    ]
   },
   {
-    "id": "t-perm-setup",
-    "name": "T-Perm Setup",
-    "notation": "L' U R U' L U R'",
-    "nicknames": [],
-    "description": "A setup move used to prepare the cube for T-Perm algorithm execution"
+    "id": "step-5",
+    "number": 5,
+    "title": "Yellow Cross, `F U R U' R' F'`",
+    "instructions": [
+      {
+        "type": "ul",
+        "items": [
+          "Run it multiple times.",
+          {
+            "text": "Three entry patterns:",
+            "items": [
+              "Dot: no yellow edges, just the center.",
+              "Line: two yellow edges straight through the center. Hold it vertically.",
+              "Backwards L: edges at 12 and 9 o'clock."
+            ]
+          },
+          "Completion patterns, moving to Sune: the yellow cross (plus sign), or the fish pointing down-left (reorient the top until it points down-left)."
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "yellow-cross",
+        "label": null,
+        "patternId": "kite-oll",
+        "note": null,
+        "sequences": [
+          { "label": null, "notation": "F U R U' R' F'", "cubeId": "kite-oll" }
+        ]
+      }
+    ]
   },
   {
-    "id": "e-perm",
-    "name": "E-Perm",
-    "notation": "F2 U R' L F2 L' R U F2",
-    "nicknames": [],
-    "description": "Cycles three last-layer edges clockwise to finish the last layer"
+    "id": "step-6",
+    "number": 6,
+    "title": "Sune, `R U R' U R U2 R'`",
+    "instructions": [
+      {
+        "type": "ul",
+        "items": [
+          "Zero or two yellow corners on top: hold the cube with a yellow sticker in the upper-right of the face, in your left hand.",
+          "Exactly one yellow corner: the top looks like a fish. Turn the top until the fish points down-left.",
+          "Same Sune either way. Repeat until the top is all yellow."
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "sune",
+        "label": null,
+        "patternId": "sune",
+        "note": null,
+        "sequences": [
+          { "label": null, "notation": "R U R' U R U2 R'", "cubeId": "sune" }
+        ]
+      }
+    ]
   },
   {
-    "id": "e-perm-inverse",
-    "name": "E-Perm Inverse",
-    "notation": "F2 U' R' L F2 L' R U' F2",
-    "nicknames": [],
-    "description": "Cycles three last-layer edges counterclockwise to finish the last layer"
+    "id": "step-7",
+    "number": 7,
+    "title": "`L' U R U' L U R'` then Sune",
+    "instructions": [
+      {
+        "type": "ul",
+        "items": [
+          "`L' U R U' L U R'` immediately followed by Sune `R U R' U R U2 R'`.",
+          "Keeps the top yellow and swaps the corners.",
+          "Matching-corners face on the left.",
+          "If no corners match, do LURULUR once, then again."
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "step-7-corners",
+        "label": null,
+        "patternId": "t-perm-setup",
+        "note": "`L' U R U' L U R'` immediately followed by Sune `R U R' U R U2 R'`.",
+        "sequences": [
+          { "label": null, "notation": "L' U R U' L U R' R U R' U R U2 R'", "cubeId": "t-perm-setup" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "step-8",
+    "number": 8,
+    "title": "Final Ending",
+    "instructions": [
+      {
+        "type": "ul",
+        "items": [
+          "Clockwise: `F2 U R' L F2 L' R U F2`",
+          "Counterclockwise: `F2 U' R' L F2 L' R U' F2`",
+          "Solved face toward the back.",
+          "Use whichever direction (clockwise or counterclockwise) moves the other three edges the way they need to go.",
+          "All four edges wrong: run counterclockwise once, turn the newly solved side to the back, run again."
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "final-clockwise",
+        "label": "Clockwise",
+        "patternId": null,
+        "note": "Clockwise: `F2 U R' L F2 L' R U F2`",
+        "sequences": [
+          { "label": null, "notation": "F2 U R' L F2 L' R U F2", "cubeId": "e-perm" }
+        ]
+      },
+      {
+        "id": "final-counterclockwise",
+        "label": "Counterclockwise",
+        "patternId": null,
+        "note": "Counterclockwise: `F2 U' R' L F2 L' R U' F2`",
+        "sequences": [
+          { "label": null, "notation": "F2 U' R' L F2 L' R U' F2", "cubeId": "e-perm-inverse" }
+        ]
+      }
+    ]
   }
 ]

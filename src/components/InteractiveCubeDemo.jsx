@@ -312,7 +312,7 @@ const getStickerColor = (algorithmId, notation, face, x, y, z) => {
   return getSolvedCaseStickerColor(notation, face, x, y, z)
 }
 
-function InteractiveCubeDemo({ algorithmId, notation, onActiveMoveChange }) {
+function InteractiveCubeDemo({ algorithmId, notation, onActiveMoveChange, onSequenceComplete }) {
   const { isMobile, isTablet } = useMobileDetection()
   const mountRef = useRef(null)
   const rendererRef = useRef(null)
@@ -333,6 +333,12 @@ function InteractiveCubeDemo({ algorithmId, notation, onActiveMoveChange }) {
     y: 0,
   })
 
+  // Kept in a ref so a changing callback identity never restarts the animation
+  const onSequenceCompleteRef = useRef(onSequenceComplete)
+  useEffect(() => {
+    onSequenceCompleteRef.current = onSequenceComplete
+  }, [onSequenceComplete])
+
   const [activeMoveIndex, setActiveMoveIndex] = useState(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
@@ -342,6 +348,7 @@ function InteractiveCubeDemo({ algorithmId, notation, onActiveMoveChange }) {
     return expandNotationForAnimation(notation)
   }, [notation])
   const currentMove = activeMoveIndex === null ? null : visualMoves[activeMoveIndex]
+  const hasMoves = animationMoves.length > 0
   const isCompact = isMobile || isTablet
   const cameraPosition = useMemo(() => getCameraPosition(algorithmId), [algorithmId])
 
@@ -560,6 +567,9 @@ function InteractiveCubeDemo({ algorithmId, notation, onActiveMoveChange }) {
 
     if (isRunningRef.current) {
       setHasCompleted(true)
+      if (typeof onSequenceCompleteRef.current === 'function') {
+        onSequenceCompleteRef.current()
+      }
     }
     isRunningRef.current = false
     isPausedRef.current = false
@@ -765,7 +775,10 @@ function InteractiveCubeDemo({ algorithmId, notation, onActiveMoveChange }) {
             <button
               type="button"
               onClick={togglePause}
+              disabled={!hasMoves}
               style={{
+                opacity: hasMoves ? 1 : 0.45,
+                cursor: hasMoves ? 'pointer' : 'not-allowed',
                 minHeight: '40px',
                 padding: `${spacing[2]} ${spacing[3]}`,
                 borderRadius: borderRadius.lg,
@@ -774,7 +787,6 @@ function InteractiveCubeDemo({ algorithmId, notation, onActiveMoveChange }) {
                 color: colors.neutral[900],
                 fontSize: typography.fontSize.sm,
                 fontWeight: typography.fontWeight.semibold,
-                cursor: 'pointer',
                 boxShadow: shadows.sm,
               }}
             >
@@ -783,7 +795,10 @@ function InteractiveCubeDemo({ algorithmId, notation, onActiveMoveChange }) {
             <button
               type="button"
               onClick={replay}
+              disabled={!hasMoves}
               style={{
+                opacity: hasMoves ? 1 : 0.45,
+                cursor: hasMoves ? 'pointer' : 'not-allowed',
                 minHeight: '40px',
                 padding: `${spacing[2]} ${spacing[3]}`,
                 borderRadius: borderRadius.lg,
@@ -792,7 +807,6 @@ function InteractiveCubeDemo({ algorithmId, notation, onActiveMoveChange }) {
                 color: colors.background.primary,
                 fontSize: typography.fontSize.sm,
                 fontWeight: typography.fontWeight.semibold,
-                cursor: 'pointer',
                 boxShadow: shadows.sm,
               }}
             >

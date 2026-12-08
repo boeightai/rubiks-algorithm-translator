@@ -912,3 +912,621 @@ input, select, textarea {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   V2 tutorial step screen (2026-12-07)
+   LEFT pattern + holding guide | MIDDLE the solve | RIGHT done state,
+   then instructions, tips and video. Stacks in the same order at <= 1024px.
+   ========================================================================== */
+
+.tutorial-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.step-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  padding: 1.25rem 1.5rem 1.5rem;
+  scroll-margin-top: 0.75rem;
+}
+
+/* ---- Step navigation ---------------------------------------------------- */
+
+.step-nav-top {
+  margin-bottom: 1.25rem;
+}
+
+.step-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.step-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.step-heading.has-mascot {
+  text-align: left;
+}
+
+.step-counter {
+  color: var(--primary-600);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.step-title {
+  margin: 0;
+  color: var(--neutral-900);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.step-title .method-code {
+  font-size: 0.85em;
+}
+
+.step-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 1.1rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+}
+
+.step-nav-button--secondary {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-medium);
+  color: var(--neutral-800);
+}
+
+.step-nav-button--secondary:hover:not(:disabled) {
+  background: var(--neutral-100);
+  border-color: var(--primary-500);
+}
+
+.step-nav-button--primary {
+  background: var(--primary-600);
+  border: 1px solid var(--primary-600);
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.step-nav-button--primary:hover:not(:disabled) {
+  background: var(--primary-700);
+  border-color: var(--primary-700);
+}
+
+.step-nav-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.step-nav-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.step-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.step-dot-hit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.step-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--neutral-300);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.step-dot.is-done {
+  background: var(--primary-300);
+}
+
+.step-dot.is-current {
+  width: 26px;
+  background: var(--primary-500);
+}
+
+.step-nav--bottom {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.step-nav--bottom .step-dots {
+  margin-top: 0;
+}
+
+/* ---- Case switcher ------------------------------------------------------ */
+
+.case-switcher {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 1.25rem;
+  padding: 0.3rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-sm);
+}
+
+.case-tab {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--neutral-700);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  touch-action: manipulation;
+}
+
+.case-tab:hover:not(.is-active) {
+  background: var(--neutral-100);
+}
+
+.case-tab.is-active {
+  background: var(--primary-600);
+  color: var(--bg-primary);
+}
+
+/* ---- Three-column step grid -------------------------------------------- */
+
+.step-grid {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr) 216px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.step-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.step-col-side {
+  align-items: center;
+}
+
+.step-col-side .pattern-display {
+  width: 216px;
+  min-height: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-col-side .pattern-image {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.step-col-middle {
+  gap: 0.875rem;
+}
+
+.case-note {
+  margin: 0;
+  text-align: center;
+  color: var(--neutral-800);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.sequence-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 14px;
+}
+
+.sequence-block.is-active > div:last-child {
+  outline: 2px solid var(--primary-400);
+  outline-offset: 2px;
+}
+
+.sequence-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sequence-label {
+  color: var(--neutral-900);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sequence-cube-toggle {
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-primary);
+  color: var(--neutral-800);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sequence-cube-toggle.is-active {
+  background: var(--primary-50);
+  border-color: var(--primary-300);
+  color: var(--primary-700);
+}
+
+.contains-line {
+  text-align: center;
+  color: var(--primary-600);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.after-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+}
+
+.after-note p {
+  margin: 0;
+  color: var(--neutral-800);
+  line-height: 1.6;
+}
+
+.step-cube {
+  width: 100%;
+}
+
+.cube-loading {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  min-height: 280px;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--neutral-50);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  color: var(--neutral-700);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Bigger arrow pictures on tablets too, so the visual notation stays the priority */
+@media (min-width: 481px) and (max-width: 1024px) {
+  .visual-sequence-prominent .move-image {
+    width: 60px !important;
+    height: 60px !important;
+    max-width: 60px;
+    max-height: 60px;
+  }
+}
+
+/* ---- METHOD notation chips --------------------------------------------- */
+
+.method-code {
+  display: inline-block;
+  padding: 0.05em 0.45em;
+  margin: 0 0.1em;
+  border-radius: 6px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-medium);
+  color: var(--neutral-900);
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 0.92em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---- Placeholders ------------------------------------------------------- */
+
+.wotc-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1rem;
+  text-align: center;
+  border: 2px dashed var(--border-medium);
+  border-radius: 12px;
+  background: var(--bg-primary);
+  color: var(--neutral-600);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wotc-placeholder--square {
+  aspect-ratio: 1 / 1;
+}
+
+.wotc-placeholder--wide {
+  min-height: 160px;
+}
+
+.wotc-placeholder--inline {
+  flex-direction: row;
+  min-height: 64px;
+}
+
+/* ---- Mascot (Hailey's art, used as-is) --------------------------------- */
+
+.mascot-badge {
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+
+.mascot-badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes mascot-wave {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-9deg); }
+  30% { transform: rotate(7deg); }
+  45% { transform: rotate(-5deg); }
+  60% { transform: rotate(3deg); }
+  75% { transform: rotate(0deg); }
+}
+
+@keyframes mascot-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-14px) scale(1.06); }
+  45% { transform: translateY(0) scale(1); }
+  62% { transform: translateY(-6px) scale(1.03); }
+  80% { transform: translateY(0) scale(1); }
+}
+
+.mascot-wave {
+  transform-origin: 50% 85%;
+  animation: mascot-wave 2.2s ease-in-out 0.5s 2;
+}
+
+.mascot-hop {
+  animation: mascot-hop 0.9s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-wave,
+  .mascot-hop {
+    animation: none;
+  }
+}
+
+/* ---- Below the columns -------------------------------------------------- */
+
+.step-below {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.step-below-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.step-section {
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.step-section-title {
+  margin: 0 0 0.75rem;
+  color: var(--neutral-900);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.instruction-text {
+  color: var(--neutral-800);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.instruction-text ol,
+.instruction-text ul {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.instruction-text ol + ul,
+.instruction-text ul + ol,
+.instruction-text ul + ul {
+  margin-top: 0.5rem;
+}
+
+.instruction-text li + li {
+  margin-top: 0.35rem;
+}
+
+.instruction-text li ul {
+  margin-top: 0.35rem;
+}
+
+/* ---- Tablet and phone: stack pattern, solve, done ----------------------- */
+
+@media (max-width: 1024px) {
+  .step-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step-col-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  .step-col-side .pattern-display {
+    width: 180px;
+  }
+
+  .step-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .step-below-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .tutorial-shell {
+    padding: 0 0.5rem 2rem;
+  }
+
+  .step-card {
+    padding: 1rem 0.75rem 1.25rem;
+    border-radius: 14px;
+  }
+
+  .step-nav--top {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "heading heading"
+      "prev next";
+    row-gap: 0.75rem;
+  }
+
+  .step-nav--top .step-heading { grid-area: heading; }
+  .step-nav--top .step-nav-prev { grid-area: prev; justify-self: start; }
+  .step-nav--top .step-nav-next { grid-area: next; justify-self: end; }
+
+  .step-heading {
+    gap: 0.75rem;
+  }
+
+  .step-welcome-mascot {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  .step-title {
+    font-size: 1.3rem;
+  }
+
+  .step-col-side .pattern-display {
+    width: 150px;
+    padding: 0.75rem;
+  }
+
+  .step-section {
+    padding: 0.875rem 1rem 1rem;
+  }
+
+  .case-tab {
+    padding: 0 0.85rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .step-nav--bottom {
+    gap: 0.5rem;
+  }
+
+  .step-nav--bottom .step-nav-button {
+    padding: 0;
+    width: 48px;
+  }
+
+  .step-nav--bottom .step-nav-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .step-nav--bottom .step-dot-hit {
+    min-width: 22px;
+  }
+
+  .step-col-side .pattern-display {
+    width: calc(50% - 0.5rem);
+    min-width: 130px;
+  }
+}
