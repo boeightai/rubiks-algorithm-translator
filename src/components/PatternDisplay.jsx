@@ -18,7 +18,7 @@
 
 import { getPatternImages } from '../utils/patternMapping'
 
-const PatternDisplay = ({ algorithmId, position = 'left', patternIndex = 0 }) => {
+const PatternDisplay = ({ algorithmId, position = 'left', patternIndex = 0, alt }) => {
   // Don't render anything if no algorithmId or patterns exist
   if (!algorithmId) {
     return null
@@ -40,7 +40,7 @@ const PatternDisplay = ({ algorithmId, position = 'left', patternIndex = 0 }) =>
       <div className="pattern-label">Pattern to Look For</div>
       <img 
         src={imageToShow} 
-        alt={`Pattern ${patternIndex + 1} for ${algorithmId}`}
+        alt={alt || `Pattern ${patternIndex + 1} for ${algorithmId}`}
         className="pattern-image"
         draggable="false"
       />

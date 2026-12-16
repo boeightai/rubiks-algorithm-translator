@@ -21,7 +21,14 @@ import { colors, typography, spacing, borderRadius, shadows } from './styles/des
 import moves from './data/moves.json'
 import { useMobileDetection } from './hooks/useMobileDetection'
 
-function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notationKeyDefaultOpen = false }) {
+function VisualSequence({
+  notation,
+  algorithmId,
+  activeMoveIndex = null,
+  notationKeyDefaultOpen = false,
+  showNotationKey = true,
+  prominent = false,
+}) {
   const { isMobile, isTablet } = useMobileDetection()
   const [isNotationKeyOpen, setIsNotationKeyOpen] = useState(notationKeyDefaultOpen)
   const isDesktop = !isMobile && !isTablet
@@ -208,6 +215,14 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
 
   // Calculate optimal sizes for mobile to fit exactly 5 moves per row
   const getMobileImageSize = useCallback(() => {
+    // Tutorial "prominent" mode: larger arrow pictures so the visual notation leads.
+    // CSS (.visual-sequence-prominent) mirrors these sizes and shrinks them only below 375px.
+    if (prominent) {
+      if (!isMobileDevice) return '96px'
+      const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1024
+      return screenWidth < 768 ? '64px' : '76px'
+    }
+
     if (!isMobileDevice) return '64px'
     
     // More robust mobile sizing calculation
@@ -234,16 +249,21 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
     }
     
     return baseSize + 'px'
-  }, [isMobileDevice])
+  }, [isMobileDevice, prominent])
 
   // Mobile-specific image size for trigger boxes (slightly smaller than regular moves)
   const getTriggerImageSize = useCallback(() => {
+    // Prominent mode: trigger tiles match regular tiles so labels line up across the row
+    if (prominent) return getMobileImageSize()
     if (!isMobileDevice) return '60px'
     
     // Trigger moves should be slightly smaller than regular moves
     const regularSize = parseInt(getMobileImageSize())
     return Math.max(36, regularSize - 4) + 'px'
-  }, [isMobileDevice, getMobileImageSize])
+  }, [isMobileDevice, getMobileImageSize, prominent])
+
+  // Move-letter labels: in prominent mode they track the tile width so they stay centered under it
+  const labelMaxWidth = prominent ? getMobileImageSize() : (isMobileDevice ? '50px' : '80px')
 
   // Mobile-specific gap for trigger boxes
   const getTriggerGap = useCallback(() => {
@@ -310,14 +330,16 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
   }, [isMobileDevice, isKiteOLL, notation, getMobileImageSize])
 
   return (
-    <div style={{
+    <div
+      className={prominent ? 'visual-sequence-prominent' : undefined}
+      style={{
       background: colors.background.primary,
       borderRadius: borderRadius.xl,
       border: `1px solid ${colors.border.light}`,
-      padding: isDesktop ? spacing[4] : spacing[6],
+      padding: isDesktop ? spacing[4] : (prominent ? spacing[3] : spacing[6]),
       boxShadow: shadows.sm,
     }}>
-      
+
       {moveList.length === 0 ? (
         <div style={{ 
           textAlign: 'center', 
@@ -358,7 +380,7 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
         </div>
       ) : (
         <>
-        {renderNotationKey()}
+        {showNotationKey && renderNotationKey()}
         <div className="responsive-cube-grid" style={{ 
           display: 'flex', 
           flexWrap: isMobileDevice && isKiteOLL && moveList.length === 6 ? 'nowrap' : 'wrap', 
@@ -416,7 +438,7 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
                     fontWeight: typography.fontWeight.bold, 
                     fontFamily: typography.fontFamily.mono, 
                     letterSpacing: '0.05em', 
-                    maxWidth: isMobileDevice ? '50px' : '80px', 
+                    maxWidth: labelMaxWidth,
                     textAlign: 'center', 
                     lineHeight: typography.lineHeight.tight,
                     wordBreak: 'break-word',
@@ -518,7 +540,7 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
                       fontWeight: typography.fontWeight.bold, 
                       fontFamily: typography.fontFamily.mono, 
                       letterSpacing: '0.05em', 
-                      maxWidth: isMobileDevice ? '50px' : '80px', 
+                      maxWidth: labelMaxWidth,
                       textAlign: 'center', 
                       lineHeight: typography.lineHeight.tight,
                       wordBreak: 'break-word',
@@ -582,7 +604,7 @@ function VisualSequence({ notation, algorithmId, activeMoveIndex = null, notatio
                       fontWeight: typography.fontWeight.bold, 
                       fontFamily: typography.fontFamily.mono, 
                       letterSpacing: '0.05em', 
-                      maxWidth: isMobileDevice ? '50px' : '80px', 
+                      maxWidth: labelMaxWidth,
                       textAlign: 'center', 
                       lineHeight: typography.lineHeight.tight,
                       wordBreak: 'break-word',

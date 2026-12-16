@@ -16,315 +16,152 @@
  * along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.
  */
 
-import { useState, useEffect, lazy, Suspense } from 'react'
-import YouTubeEmbed from './components/YouTubeEmbed'
-import AlgorithmCarousel from './components/AlgorithmCarousel'
-import PatternDisplay from './components/PatternDisplay'
-import tutorialAlgorithms from './data/tutorialAlgorithms.json'
-import { getPatternImages } from './utils/patternMapping'
+import { useState, useEffect, useRef, useCallback } from 'react'
+import tutorialSteps from './data/tutorialAlgorithms.json'
 import { colors, spacing, typography } from './styles/designSystem'
-import { useMobileDetection } from './hooks/useMobileDetection'
 import Header from './components/Header'
-import { canAnimateNotation } from './utils/cubeMoves'
-import { resolveAlgorithmByName } from './utils/algorithmLookup'
+import StepNavigation from './components/tutorial/StepNavigation'
+import TutorialStep from './components/tutorial/TutorialStep'
 
-const InteractiveCubeDemo = lazy(() => import('./components/InteractiveCubeDemo'))
+const hasValidSteps = Array.isArray(tutorialSteps) && tutorialSteps.length > 0
 
-function TutorialMode({ onModeToggle }) {
-  const [currentAlgorithmIndex, setCurrentAlgorithmIndex] = useState(0)
-  const [activeDemoMoveIndex, setActiveDemoMoveIndex] = useState(null)
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState(null)
-  const { isMobile, isTablet } = useMobileDetection()
-  
-  // Ensure algorithms are loaded properly
-  useEffect(() => {
-    try {
-      if (tutorialAlgorithms && Array.isArray(tutorialAlgorithms) && tutorialAlgorithms.length > 0) {
-        setIsLoading(false)
-        setError(null)
-      } else {
-        setError('No tutorial algorithms found')
-        setIsLoading(false)
-      }
-    } catch {
-      setError('Failed to load tutorial algorithms')
-      setIsLoading(false)
-    }
-  }, [])
-  
-  const handleNext = () => {
-    if (tutorialAlgorithms && tutorialAlgorithms.length > 0) {
-      setCurrentAlgorithmIndex((prev) =>
-        Math.min(prev + 1, tutorialAlgorithms.length - 1)
-      )
-    }
-  }
-
-  const handlePrevious = () => {
-    if (tutorialAlgorithms && tutorialAlgorithms.length > 0) {
-      setCurrentAlgorithmIndex((prev) => Math.max(prev - 1, 0))
-    }
-  }
-  
-  const handleGoToIndex = (targetIndex) => {
-    if (tutorialAlgorithms && tutorialAlgorithms.length > 0 && 
-        targetIndex >= 0 && targetIndex < tutorialAlgorithms.length) {
-      setCurrentAlgorithmIndex(targetIndex)
-    }
-  }
-  
-  // Determine if we're on desktop for compact layout
-  const isDesktop = !isMobile && !isTablet
-  
-  // Get current algorithm and pattern information
-  const currentAlgorithm = tutorialAlgorithms && tutorialAlgorithms.length > 0 
-    ? tutorialAlgorithms[currentAlgorithmIndex] 
-    : null
-  
-  const patternImages = currentAlgorithm ? getPatternImages(currentAlgorithm.id) : null
-  const hasMultiplePatterns = patternImages && patternImages.length > 1
-  const resolvedAlgorithm = currentAlgorithm ? resolveAlgorithmByName(currentAlgorithm) : null
-  const demoNotation = resolvedAlgorithm?.notation || currentAlgorithm?.notation
-  const shouldShowInteractiveDemo = canAnimateNotation(demoNotation)
-  
-  const patternCount = patternImages ? patternImages.length : 0
-
-  // Responsive layout decision
-  // Desktop always uses the three-column layout (pattern slot | media | pattern slot),
-  // and mobile/tablet always reserves a pattern row, so the card height stays stable
-  // whether a lesson has zero, one, or two pattern images.
-  const shouldUseHorizontalLayout = isDesktop
-
-  useEffect(() => {
-    setActiveDemoMoveIndex(null)
-  }, [currentAlgorithmIndex])
-
-  const renderCubeLoadingState = () => (
+function CenteredMessage({ icon, children, tone = 'neutral' }) {
+  return (
     <div style={{
-      width: '100%',
-      maxWidth: isMobile ? '100%' : isTablet ? '600px' : '500px',
-      margin: '0 auto',
-      backgroundColor: colors.background.secondary,
-      border: `1px solid ${colors.border.light}`,
-      borderRadius: '12px',
-      overflow: 'hidden',
+      backgroundColor: colors.background.primary,
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: spacing[4],
     }}>
       <div style={{
-        minHeight: isMobile || isTablet ? '260px' : '280px',
-        aspectRatio: '16 / 9',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: colors.neutral[50],
-        color: colors.neutral[700],
-        fontSize: typography.fontSize.sm,
-        fontWeight: typography.fontWeight.semibold,
+        textAlign: 'center',
+        color: tone === 'error' ? colors.error[600] : colors.neutral[600],
+        maxWidth: '400px',
       }}>
-        Loading cube demo...
+        <div style={{ fontSize: typography.fontSize.xl, marginBottom: spacing[2] }}>{icon}</div>
+        <div style={{ fontSize: typography.fontSize.sm }}>{children}</div>
       </div>
     </div>
   )
+}
 
-  const renderLessonMedia = () => {
-    if (!shouldShowInteractiveDemo || !currentAlgorithm) {
-      return <YouTubeEmbed />
+function TutorialMode({ onModeToggle }) {
+  const [stepIndex, setStepIndex] = useState(0)
+  const [caseIndex, setCaseIndex] = useState(0)
+  const [sequenceIndex, setSequenceIndex] = useState(0)
+  const [activeMoveIndex, setActiveMoveIndex] = useState(null)
+  const [completionCount, setCompletionCount] = useState(0)
+  const stepCardRef = useRef(null)
+  const hasNavigatedRef = useRef(false)
+
+  const resetSolveState = () => {
+    setSequenceIndex(0)
+    setActiveMoveIndex(null)
+    setCompletionCount(0)
+  }
+
+  const goToStep = (targetIndex) => {
+    if (!hasValidSteps) return
+    const nextIndex = Math.max(0, Math.min(targetIndex, tutorialSteps.length - 1))
+    if (nextIndex === stepIndex) return
+    hasNavigatedRef.current = true
+    setStepIndex(nextIndex)
+    setCaseIndex(0)
+    resetSolveState()
+  }
+
+  const handleCaseChange = (nextCaseIndex) => {
+    if (nextCaseIndex === caseIndex) return
+    setCaseIndex(nextCaseIndex)
+    resetSolveState()
+  }
+
+  const handleSequenceChange = (nextSequenceIndex) => {
+    if (nextSequenceIndex === sequenceIndex) return
+    setSequenceIndex(nextSequenceIndex)
+    setActiveMoveIndex(null)
+  }
+
+  // Stable so the cube demo never restarts because of a parent re-render
+  const handleSequenceComplete = useCallback(() => {
+    setCompletionCount((count) => count + 1)
+  }, [])
+
+  // After moving to another step (for example from the bottom navigation on a phone),
+  // bring the top of the step card back into view.
+  useEffect(() => {
+    if (!hasNavigatedRef.current) return
+    const card = stepCardRef.current
+    if (!card) return
+    if (card.getBoundingClientRect().top < 0) {
+      const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      card.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' })
     }
+  }, [stepIndex])
 
-    return (
-      <Suspense fallback={renderCubeLoadingState()}>
-        <InteractiveCubeDemo
-          algorithmId={currentAlgorithm.id}
-          notation={demoNotation}
-          onActiveMoveChange={setActiveDemoMoveIndex}
-        />
-      </Suspense>
-    )
+  if (!hasValidSteps) {
+    return <CenteredMessage icon="📚">No tutorial steps available</CenteredMessage>
   }
-  
-  // Loading state
-  if (isLoading) {
-    return (
-      <div style={{
-        backgroundColor: colors.background.primary,
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}>
-        <div style={{
-          textAlign: 'center',
-          color: colors.neutral[600],
-        }}>
-          <div style={{
-            fontSize: typography.fontSize.xl,
-            marginBottom: spacing[2],
-          }}>
-            🔄
-          </div>
-          <div style={{
-            fontSize: typography.fontSize.sm,
-          }}>
-            Loading tutorial...
-          </div>
-        </div>
-      </div>
-    )
-  }
-  
-  // Error state
-  if (error) {
-    return (
-      <div style={{
-        backgroundColor: colors.background.primary,
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: spacing[4],
-      }}>
-        <div style={{
-          textAlign: 'center',
-          color: colors.error[600],
-          maxWidth: '400px',
-        }}>
-          <div style={{
-            fontSize: typography.fontSize.xl,
-            marginBottom: spacing[2],
-          }}>
-            ⚠️
-          </div>
-          <div style={{
-            fontSize: typography.fontSize.sm,
-            marginBottom: spacing[3],
-          }}>
-            {error}
-          </div>
-          <button
-            onClick={() => window.location.reload()}
-            style={{
-              padding: `${spacing[2]} ${spacing[4]}`,
-              backgroundColor: colors.primary[500],
-              color: colors.white,
-              border: 'none',
-              borderRadius: '8px',
-              fontSize: typography.fontSize.sm,
-              cursor: 'pointer',
-            }}
-          >
-            Retry
-          </button>
-        </div>
-      </div>
-    )
-  }
-  
-  // Ensure we have algorithms to display
-  if (!tutorialAlgorithms || tutorialAlgorithms.length === 0) {
-    return (
-      <div style={{
-        backgroundColor: colors.background.primary,
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}>
-        <div style={{
-          textAlign: 'center',
-          color: colors.neutral[600],
-        }}>
-          <div style={{
-            fontSize: typography.fontSize.xl,
-            marginBottom: spacing[2],
-          }}>
-            📚
-          </div>
-          <div style={{
-            fontSize: typography.fontSize.sm,
-          }}>
-            No tutorial algorithms available
-          </div>
-        </div>
-      </div>
-    )
-  }
-  
+
+  const step = tutorialSteps[stepIndex]
+
   return (
     <div style={{
       backgroundColor: colors.background.primary,
       minHeight: '100vh',
     }}>
-      {/* Header */}
       <div style={{
         maxWidth: '1200px',
         margin: '0 auto',
         padding: `${spacing[4]} ${spacing[4]} 0`,
       }}>
-        <Header 
+        <Header
           title="A Visual Way to Solve Rubik's Cubes"
           subtitle="Step-by-step tutorial using Bo and Hailey's Visual Notation System"
           onModeToggle={onModeToggle}
           currentMode="tutorial"
         />
       </div>
-      
-      {/* Content Container */}
-      <div style={{
-        maxWidth: '1200px',
-        margin: '0 auto',
-        padding: `0 ${spacing[4]}`,
-        paddingTop: isDesktop ? spacing[4] : spacing[6], // Reduced padding after header
-      }}>
-        {/* Pattern Display and YouTube Video Section */}
-        {shouldUseHorizontalLayout && currentAlgorithm ? (
-          // Desktop: fixed three-column grid; empty pattern slots keep their width
-          <div className="horizontal-layout tutorial-stable-layout">
-            {patternCount > 0 ? (
-              <PatternDisplay algorithmId={currentAlgorithm.id} position="left" patternIndex={0} />
-            ) : (
-              <div className="pattern-slot-empty" aria-hidden="true" />
-            )}
-            {renderLessonMedia()}
-            {hasMultiplePatterns ? (
-              <PatternDisplay algorithmId={currentAlgorithm.id} position="right" patternIndex={1} />
-            ) : (
-              <div className="pattern-slot-empty" aria-hidden="true" />
-            )}
-          </div>
-        ) : (
-          // Mobile/Tablet Portrait: video above a fixed-height pattern row
-          <div className="vertical-layout">
-            {renderLessonMedia()}
-            {currentAlgorithm && (
-              <div className="pattern-container-mobile tutorial-pattern-row">
-                {patternCount > 0 ? (
-                  <>
-                    <PatternDisplay algorithmId={currentAlgorithm.id} position="left" patternIndex={0} />
-                    {hasMultiplePatterns && (
-                      <PatternDisplay algorithmId={currentAlgorithm.id} position="right" patternIndex={1} />
-                    )}
-                  </>
-                ) : (
-                  <div className="pattern-display pattern-placeholder" aria-hidden="true">
-                    <div className="pattern-label" />
-                    <div className="pattern-placeholder-box" />
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-        
-        {/* Algorithm Carousel Section */}
-        <AlgorithmCarousel
-          algorithms={tutorialAlgorithms}
-          currentIndex={currentAlgorithmIndex}
-          onNext={handleNext}
-          onPrevious={handlePrevious}
-          onGoToIndex={handleGoToIndex}
-          activeMoveIndex={shouldShowInteractiveDemo ? activeDemoMoveIndex : null}
-        />
-      </div>
+
+      <main className="tutorial-shell">
+        <article
+          ref={stepCardRef}
+          className="step-card"
+          aria-label={`Step ${step.number} of ${tutorialSteps.length}`}
+        >
+          <StepNavigation
+            steps={tutorialSteps}
+            currentIndex={stepIndex}
+            onPrevious={() => goToStep(stepIndex - 1)}
+            onNext={() => goToStep(stepIndex + 1)}
+            onGoTo={goToStep}
+          />
+
+          <TutorialStep
+            key={step.id}
+            step={step}
+            caseIndex={caseIndex}
+            onCaseChange={handleCaseChange}
+            sequenceIndex={sequenceIndex}
+            onSequenceChange={handleSequenceChange}
+            activeMoveIndex={activeMoveIndex}
+            onActiveMoveChange={setActiveMoveIndex}
+            completionCount={completionCount}
+            onSequenceComplete={handleSequenceComplete}
+          />
+
+          <StepNavigation
+            steps={tutorialSteps}
+            currentIndex={stepIndex}
+            onPrevious={() => goToStep(stepIndex - 1)}
+            onNext={() => goToStep(stepIndex + 1)}
+            onGoTo={goToStep}
+            variant="bottom"
+          />
+        </article>
+      </main>
     </div>
   )
 }

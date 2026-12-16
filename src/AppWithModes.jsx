@@ -21,16 +21,20 @@ import AlgorithmSelectorRefactored from './AlgorithmSelectorRefactored'
 import TutorialMode from './TutorialMode'
 import ErrorBoundary from './components/ErrorBoundary'
 import { colors } from './styles/designSystem'
+import { SHOW_EXPLORER } from './config/features'
 
 function AppWithModes() {
-  // Initialize mode from localStorage or default to 'explorer'
+  // V2: the site always opens on the tutorial. A saved appMode is only
+  // honoured when the Explorer is switched back on via SHOW_EXPLORER.
   const [mode, setMode] = useState(() => {
+    if (!SHOW_EXPLORER) return 'tutorial'
     const savedMode = localStorage.getItem('appMode')
     return savedMode === 'tutorial' ? 'tutorial' : 'explorer'
   })
 
-  // Save mode preference to localStorage
+  // Save mode preference to localStorage (only meaningful while the Explorer is reachable)
   useEffect(() => {
+    if (!SHOW_EXPLORER) return
     localStorage.setItem('appMode', mode)
   }, [mode])
 
@@ -50,8 +54,9 @@ function AppWithModes() {
           opacity: 1,
           transition: 'opacity 0.3s ease-in-out',
         }}>
-          {mode === 'tutorial' ? (
-            <TutorialMode onModeToggle={toggleMode} />
+          {!SHOW_EXPLORER || mode === 'tutorial' ? (
+            // Header only renders the "Full Algorithms List" switch when onModeToggle is passed
+            <TutorialMode onModeToggle={SHOW_EXPLORER ? toggleMode : undefined} />
           ) : (
             <AlgorithmSelectorRefactored onModeToggle={toggleMode} currentMode={mode} />
           )}
