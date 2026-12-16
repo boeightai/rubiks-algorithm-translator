@@ -1154,6 +1154,18 @@ input, select, textarea {
   object-fit: contain;
 }
 
+/* One "Pattern to Look For" card holding several pattern images side by side */
+.pattern-image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.pattern-image-grid .pattern-image {
+  min-width: 0;
+}
+
 .step-col-middle {
   gap: 0.875rem;
 }
@@ -1255,13 +1267,66 @@ input, select, textarea {
   font-weight: 600;
 }
 
-/* Bigger arrow pictures on tablets too, so the visual notation stays the priority */
-@media (min-width: 481px) and (max-width: 1024px) {
-  .visual-sequence-prominent .move-image {
-    width: 60px !important;
-    height: 60px !important;
-    max-width: 60px;
-    max-height: 60px;
+/* Tutorial "prominent" visual notation: bigger arrow tiles so the arrows lead.
+   --vs-move-size drives every tile (regular and trigger) plus its letter label,
+   so letters and step numbers stay centered under each picture. */
+.visual-sequence-prominent {
+  --vs-move-size: 96px;
+  max-width: 100%;
+}
+
+.visual-sequence-prominent .responsive-cube-grid {
+  max-width: 100%;
+}
+
+.visual-sequence-prominent .move-image {
+  width: var(--vs-move-size) !important;
+  height: var(--vs-move-size) !important;
+  max-width: var(--vs-move-size) !important;
+  max-height: var(--vs-move-size) !important;
+}
+
+/* Letter label sits right after the picture in every tile. Doubled class outranks the
+   mobile `.responsive-cube-grid > div:not(.trigger-box) > div:last-child` max-width rules. */
+.visual-sequence-prominent.visual-sequence-prominent .responsive-cube-grid .move-image + div {
+  max-width: var(--vs-move-size) !important;
+  width: auto;
+}
+
+/* Narrow desktops: middle column is tight, so trim tiles and drop grid side padding */
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .visual-sequence-prominent {
+    --vs-move-size: 92px;
+  }
+
+  .visual-sequence-prominent .responsive-cube-grid {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .visual-sequence-prominent {
+    --vs-move-size: 76px;
+  }
+}
+
+/* Phones: 64px tiles. A 4-move trigger group fits at 375px; only narrower screens scale down. */
+@media (max-width: 767px) {
+  .visual-sequence-prominent {
+    --vs-move-size: min(64px, calc((100vw - 104px) / 4));
+    padding: 0.5rem !important;
+  }
+
+  .visual-sequence-prominent .responsive-cube-grid {
+    padding: 0 !important;
+    gap: 6px !important;
+  }
+
+  .visual-sequence-prominent .responsive-cube-grid .trigger-box > div:last-child {
+    gap: 6px !important;
+    padding: 0.5rem !important;
   }
 }
 
@@ -1526,6 +1591,31 @@ input, select, textarea {
   }
 
   .step-col-side .pattern-display {
+    width: calc(50% - 0.5rem);
+    min-width: 130px;
+  }
+}
+
+/* Multi-image pattern card: wider on tablets so both images stay readable side by side */
+@media (max-width: 1024px) {
+  .step-col-side .pattern-display.step-media-card--multi {
+    width: min(100%, 340px);
+  }
+}
+
+/* Narrow phones: stack the pattern images and size the card like the other side cards */
+@media (max-width: 479px) {
+  .step-col-side .pattern-display.step-media-card--multi {
+    width: 150px;
+  }
+
+  .pattern-image-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .step-col-side .pattern-display.step-media-card--multi {
     width: calc(50% - 0.5rem);
     min-width: 130px;
   }

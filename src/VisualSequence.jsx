@@ -215,8 +215,15 @@ function VisualSequence({
 
   // Calculate optimal sizes for mobile to fit exactly 5 moves per row
   const getMobileImageSize = useCallback(() => {
-    // Tutorial "prominent" mode: larger arrow pictures on desktop so the visual notation leads
-    if (!isMobileDevice) return prominent ? '80px' : '64px'
+    // Tutorial "prominent" mode: larger arrow pictures so the visual notation leads.
+    // CSS (.visual-sequence-prominent) mirrors these sizes and shrinks them only below 375px.
+    if (prominent) {
+      if (!isMobileDevice) return '96px'
+      const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1024
+      return screenWidth < 768 ? '64px' : '76px'
+    }
+
+    if (!isMobileDevice) return '64px'
     
     // More robust mobile sizing calculation
     // Account for different mobile screen sizes and orientations
@@ -246,12 +253,17 @@ function VisualSequence({
 
   // Mobile-specific image size for trigger boxes (slightly smaller than regular moves)
   const getTriggerImageSize = useCallback(() => {
-    if (!isMobileDevice) return prominent ? '76px' : '60px'
+    // Prominent mode: trigger tiles match regular tiles so labels line up across the row
+    if (prominent) return getMobileImageSize()
+    if (!isMobileDevice) return '60px'
     
     // Trigger moves should be slightly smaller than regular moves
     const regularSize = parseInt(getMobileImageSize())
     return Math.max(36, regularSize - 4) + 'px'
   }, [isMobileDevice, getMobileImageSize, prominent])
+
+  // Move-letter labels: in prominent mode they track the tile width so they stay centered under it
+  const labelMaxWidth = prominent ? getMobileImageSize() : (isMobileDevice ? '50px' : '80px')
 
   // Mobile-specific gap for trigger boxes
   const getTriggerGap = useCallback(() => {
@@ -426,7 +438,7 @@ function VisualSequence({
                     fontWeight: typography.fontWeight.bold, 
                     fontFamily: typography.fontFamily.mono, 
                     letterSpacing: '0.05em', 
-                    maxWidth: isMobileDevice ? '50px' : '80px', 
+                    maxWidth: labelMaxWidth,
                     textAlign: 'center', 
                     lineHeight: typography.lineHeight.tight,
                     wordBreak: 'break-word',
@@ -528,7 +540,7 @@ function VisualSequence({
                       fontWeight: typography.fontWeight.bold, 
                       fontFamily: typography.fontFamily.mono, 
                       letterSpacing: '0.05em', 
-                      maxWidth: isMobileDevice ? '50px' : '80px', 
+                      maxWidth: labelMaxWidth,
                       textAlign: 'center', 
                       lineHeight: typography.lineHeight.tight,
                       wordBreak: 'break-word',
@@ -592,7 +604,7 @@ function VisualSequence({
                       fontWeight: typography.fontWeight.bold, 
                       fontFamily: typography.fontFamily.mono, 
                       letterSpacing: '0.05em', 
-                      maxWidth: isMobileDevice ? '50px' : '80px', 
+                      maxWidth: labelMaxWidth,
                       textAlign: 'center', 
                       lineHeight: typography.lineHeight.tight,
                       wordBreak: 'break-word',

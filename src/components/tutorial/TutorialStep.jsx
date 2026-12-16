@@ -59,9 +59,9 @@ function CaseSwitcher({ cases, activeIndex, onChange, stepNumber }) {
   )
 }
 
-function MediaCard({ label, children }) {
+function MediaCard({ label, children, className = '' }) {
   return (
-    <div className="pattern-display step-media-card">
+    <div className={`pattern-display step-media-card${className ? ` ${className}` : ''}`}>
       <div className="pattern-label">{label}</div>
       {children}
     </div>
@@ -105,15 +105,26 @@ function TutorialStep({
       <div className="step-grid">
         {/* LEFT: what to look for, plus how to hold the cube */}
         <div className="step-col step-col-side step-col-left">
-          {patternImages && patternImages.length > 0 ? (
-            patternImages.map((src, index) => (
-              <PatternDisplay
-                key={src}
-                algorithmId={activeCase.patternId}
-                patternIndex={index}
-                alt={`Pattern to Look For, ${plainTitle}, image ${index + 1} of ${patternImages.length}`}
-              />
-            ))
+          {patternImages && patternImages.length > 1 ? (
+            <MediaCard label="Pattern to Look For" className="step-media-card--multi">
+              <div className="pattern-image-grid">
+                {patternImages.map((src, index) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt={`Pattern to Look For, ${plainTitle}, image ${index + 1} of ${patternImages.length}`}
+                    className="pattern-image"
+                    draggable="false"
+                  />
+                ))}
+              </div>
+            </MediaCard>
+          ) : patternImages && patternImages.length === 1 ? (
+            <PatternDisplay
+              algorithmId={activeCase.patternId}
+              patternIndex={0}
+              alt={`Pattern to Look For, ${plainTitle}, image 1 of 1`}
+            />
           ) : (
             <MediaCard label="Pattern to Look For">
               <Placeholder label="Pattern image coming soon" shape="square" />
